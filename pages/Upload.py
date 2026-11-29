@@ -1,6 +1,5 @@
 import streamlit as st
 
-from services.document_service import DocumentService
 from components.styles import load_css
 
 from config import (
@@ -64,11 +63,10 @@ uploaded_file = st.file_uploader(
 )
 
 if uploaded_file:
+    with st.spinner("Loading AI model and processing document..."):
+        from services.document_service import DocumentService
 
-    service = DocumentService()
-
-    with st.spinner("Processing document..."):
-
+        service = DocumentService()
         result = service.process(uploaded_file)
 
     if result["success"]:
