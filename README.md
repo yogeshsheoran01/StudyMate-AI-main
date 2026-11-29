@@ -540,7 +540,7 @@ https://studymate-agent.streamlit.app/
 
 **Source Code**
 
-https://github.com/roshini-nawanjala/StudyMate-AI
+https://github.com/yogeshsheoran01/StudyMate-AI-main.git
 
 ---
 
@@ -648,18 +648,15 @@ The current implementation nevertheless demonstrates an end-to-end Agentic AI le
 
 ## Author
 
-**Roshini Nawanjala**
-Undergraduate – Faculty of Information Technology  
-Horizon Campus  
-Sri Lanka
+**Yogesh Sheoran**
 
 ### GitHub
 
-https://github.com/roshini-nawanjala
+https://github.com/yogeshsheoran01
 
 ### Project Repository
 
-https://github.com/roshini-nawanjala/StudyMate-AI
+https://github.com/yogeshsheoran01/StudyMate-AI-main.git
 
 ### Live Demo
 
