@@ -411,7 +411,7 @@ StudyMate-AI/
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/roshini-nawanjala/StudyMate-AI.git
+git clone https://github.com/yogeshsheoran01/StudyMate-AI-main.git
 ```
 
 ## 2. Navigate to the Project Directory
@@ -536,7 +536,7 @@ StudyMate AI is deployed using **Streamlit Community Cloud**.
 
 **Live Application**
 
-https://studymate-agent.streamlit.app/
+https://studymate-ai-yoge.onrender.com/
 
 **Source Code**
 
@@ -660,7 +660,7 @@ https://github.com/yogeshsheoran01/StudyMate-AI-main.git
 
 ### Live Demo
 
-https://studymate-agent.streamlit.app/
+https://studymate-ai-yoge.onrender.com/
 
 ---
 
