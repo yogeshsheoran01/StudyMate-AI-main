@@ -91,6 +91,15 @@ for message in st.session_state.messages:
 # -----------------------------
 # User Input
 # -----------------------------
+def _render_answer(token, answer_parts, last_rendered_length, placeholder):
+    answer_parts.append(token)
+    text = "".join(answer_parts)
+
+    if len(text) - last_rendered_length[0] >= 60:
+        placeholder.markdown(text)
+        last_rendered_length[0] = len(text)
+
+
 prompt = st.chat_input(
     "Ask anything about your uploaded lecture notes..."
 )
@@ -109,19 +118,28 @@ if prompt:
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
+        answer_placeholder = st.empty()
+        answer_parts = []
+        last_rendered_length = [0]
 
         with st.spinner("🤖 Thinking..."):
 
             result = service.ask_question(
                 prompt,
-                provider
+                provider,
+                stream_callback=lambda token: _render_answer(
+                    token,
+                    answer_parts,
+                    last_rendered_length,
+                    answer_placeholder
+                )
             )
 
             if result["success"]:
 
                 answer = result["answer"]
 
-                st.markdown(answer)
+                answer_placeholder.markdown(answer)
 
                 if result.get("sources"):
 
@@ -145,6 +163,7 @@ if prompt:
 
             else:
 
+                answer_placeholder.empty()
                 st.error(result["message"])
 
                 st.session_state.messages.append(

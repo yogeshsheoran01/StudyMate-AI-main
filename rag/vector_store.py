@@ -19,8 +19,6 @@ class VectorStore:
             path=CHROMA_DB_PATH
         )
 
-        self.embedding_model = EmbeddingModel()
-
         self.collection = self.client.get_or_create_collection(
             name=COLLECTION_NAME
         )
@@ -60,7 +58,15 @@ class VectorStore:
         n_results=8
     ):
 
-        query_embedding = self.embedding_model.encode(
+        if self.collection.count() == 0:
+            return {
+                "documents": [],
+                "ids": [],
+                "distances": []
+            }
+
+        embedding_model = EmbeddingModel()
+        query_embedding = embedding_model.encode(
             [query]
         )[0].tolist()
 

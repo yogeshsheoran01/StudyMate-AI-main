@@ -34,7 +34,7 @@ class QuizService:
                     "message": "No lecture notes found. Please upload a document first."
                 }
 
-            context = "\n\n".join(documents)
+            context = "\n\n".join(documents)[:12000]
 
             prompt = f"""
 You are StudyMate AI.

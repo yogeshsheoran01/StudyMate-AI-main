@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 from rag.vector_store import VectorStore
 from agents.ai_provider import AIProvider
 
@@ -12,7 +14,8 @@ class ChatService:
     def ask_question(
         self,
         question,
-        provider="auto"
+        provider="auto",
+        stream_callback: Callable[[str], None] | None = None
     ):
 
         try:
@@ -61,9 +64,9 @@ say:
 
 6. Explain in simple English.
 
-7. Use headings where appropriate.
+7. Keep the answer concise (about 150 words unless more detail is requested).
 
-8. Use bullet points whenever possible.
+8. Use headings where appropriate and bullet points when useful.
 
 9. Highlight important exam points.
 
@@ -91,9 +94,15 @@ Generate the best possible answer.
                 task="question_answering"
             )
 
-            response = llm.invoke(prompt)
+            answer_parts = []
+            for chunk in llm.stream(prompt):
+                content = chunk.content
+                if isinstance(content, str) and content:
+                    answer_parts.append(content)
+                    if stream_callback is not None:
+                        stream_callback(content)
 
-            answer = response.content.strip()
+            answer = "".join(answer_parts).strip()
 
             return {
 

@@ -62,7 +62,10 @@ uploaded_file = st.file_uploader(
     type=["pdf"]
 )
 
-if uploaded_file:
+if (
+    uploaded_file
+    and st.session_state.get("processed_upload_file_id") != uploaded_file.file_id
+):
     with st.spinner("Loading AI model and processing document..."):
         from services.document_service import DocumentService
 
@@ -85,6 +88,7 @@ if uploaded_file:
         # Mark document as uploaded for this session
         # ----------------------------------------
         st.session_state.document_uploaded = True
+        st.session_state.processed_upload_file_id = uploaded_file.file_id
 
         st.success("Document processed successfully.")
 

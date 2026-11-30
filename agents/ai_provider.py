@@ -20,8 +20,8 @@ class AIProvider:
     TASK_PROVIDER_MAP = {
         "summary": "groq",
         "quiz": "groq",
-        "question_answering": "openrouter",
-        "reflection": "openrouter",
+        "question_answering": "groq",
+        "reflection": "groq",
     }
 
     def __init__(self):

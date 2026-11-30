@@ -64,12 +64,13 @@ with st.sidebar:
     num_questions = st.slider("Number of Questions",5,20,5,step=5)
 
     if st.button("Generate Quiz", use_container_width=True):
-        result = service.generate_quiz(
-            provider=provider,
-            difficulty=difficulty,
-            question_type=question_type,
-            num_questions=num_questions
-        )
+        with st.spinner("Generating quiz..."):
+            result = service.generate_quiz(
+                provider=provider,
+                difficulty=difficulty,
+                question_type=question_type,
+                num_questions=num_questions
+            )
 
         if result["success"]:
             st.session_state.quiz = result["quiz"]
@@ -134,11 +135,12 @@ if index >= total:
         if st.button("Submit Quiz", use_container_width=True):
             score_result = service.calculate_score(quiz, st.session_state.answers)
             st.session_state.score = score_result["score"]
-            result = service.review_quiz(
-                quiz,
-                st.session_state.answers,
-                provider=provider
-            )
+            with st.spinner("Reviewing your answers..."):
+                result = service.review_quiz(
+                    quiz,
+                    st.session_state.answers,
+                    provider=provider
+                )
             if result["success"]:
                 st.session_state.current_quiz_review = result["review"]
                 st.session_state.review_error = None
@@ -205,11 +207,12 @@ with c2:
             score_result = service.calculate_score(quiz, st.session_state.answers)
             st.session_state.score = score_result["score"]
             st.session_state.current_question = total
-            review_result = service.review_quiz(
-                quiz,
-                st.session_state.answers,
-                provider=provider
-            )
+            with st.spinner("Reviewing your answers..."):
+                review_result = service.review_quiz(
+                    quiz,
+                    st.session_state.answers,
+                    provider=provider
+                )
             if review_result["success"]:
                 st.session_state.current_quiz_review = review_result["review"]
                 st.session_state.review_error = None
